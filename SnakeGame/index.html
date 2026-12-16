@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SnakeMania — A responsive classic Snake arcade game built with HTML5, CSS Grid, and vanilla JavaScript."
+    />
+    <title>SnakeMania — Classic Arcade Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=New+Tegomin&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <header class="hud" aria-label="Game status and controls">
+        <div class="brand-wrap">
+          <h1 class="brand">SnakeMania</h1>
+          <span class="status-pill" id="statusPill" role="status" aria-live="polite">
+            Press an arrow key or WASD to start
+          </span>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-card" id="scoreBox">Score: 0</div>
+          <div class="score-card" id="hiscoreBox">HiScore: 0</div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="btn" id="pauseBtn" aria-pressed="false">Pause</button>
+          <button type="button" class="btn btn--ghost" id="restartBtn">Restart</button>
+          <button type="button" class="btn btn--ghost" id="muteBtn" aria-pressed="false">Sound: On</button>
+        </div>
+      </header>
+
+      <main class="stage" aria-label="Game board">
+        <div class="board-wrap">
+          <div id="board" class="board" role="grid" aria-label="18 by 18 Snake board"></div>
+
+          <div class="overlay" id="gameOverOverlay" hidden>
+            <div class="overlay-card">
+              <h2>Game Over</h2>
+              <p id="finalScoreText">Final Score: 0</p>
+              <button type="button" class="btn" id="playAgainBtn">Play Again</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="touch-pad" aria-label="Mobile directional controls">
+          <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="Move up">▲</button>
+          <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="Move down">▼</button>
+          <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="Move right">▶</button>
+        </nav>
+      </main>
+    </div>
+
+    <script src="js/index.js" defer></script>
+  </body>
+</html>
